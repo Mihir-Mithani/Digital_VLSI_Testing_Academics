@@ -1,0 +1,74 @@
+#! /opt/local/bin/vvp
+:ivl_version "13.0 (devel)" "(s20250103)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/opt/local/lib/ivl/system.vpi";
+:vpi_module "/opt/local/lib/ivl/vhdl_sys.vpi";
+:vpi_module "/opt/local/lib/ivl/vhdl_textio.vpi";
+:vpi_module "/opt/local/lib/ivl/v2005_math.vpi";
+:vpi_module "/opt/local/lib/ivl/va_math.vpi";
+S_0x10109a9c0 .scope module, "tb" "tb" 2 3;
+ .timescale -9 -12;
+v0x1010a2670_0 .var "a", 0 0;
+v0x1010a2710_0 .var "b", 0 0;
+v0x73502c000_0 .var "cin", 0 0;
+v0x73502c0a0_0 .net "cout", 0 0, L_0x1010a2c40;  1 drivers
+v0x73502c140_0 .net "sum", 0 0, L_0x1010a2860;  1 drivers
+S_0x10109ab40 .scope module, "dut" "full_adder" 2 8, 3 1 0, S_0x10109a9c0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /INPUT 1 "cin";
+    .port_info 3 /OUTPUT 1 "sum";
+    .port_info 4 /OUTPUT 1 "cout";
+L_0x1010a27f0 .functor XOR 1, v0x1010a2670_0, v0x1010a2710_0, C4<0>, C4<0>;
+L_0x1010a2860 .functor XOR 1, L_0x1010a27f0, v0x73502c000_0, C4<0>, C4<0>;
+L_0x1010a28d0 .functor AND 1, v0x1010a2670_0, v0x1010a2710_0, C4<1>, C4<1>;
+L_0x1010a2940 .functor AND 1, v0x1010a2710_0, v0x73502c000_0, C4<1>, C4<1>;
+L_0x1010a2a30 .functor OR 1, L_0x1010a28d0, L_0x1010a2940, C4<0>, C4<0>;
+L_0x1010a2ad0 .functor AND 1, v0x1010a2670_0, v0x73502c000_0, C4<1>, C4<1>;
+L_0x1010a2c40 .functor OR 1, L_0x1010a2a30, L_0x1010a2ad0, C4<0>, C4<0>;
+v0x1010a0370_0 .net *"_ivl_0", 0 0, L_0x1010a27f0;  1 drivers
+v0x1010a14f0_0 .net *"_ivl_10", 0 0, L_0x1010a2ad0;  1 drivers
+v0x1010a20f0_0 .net *"_ivl_4", 0 0, L_0x1010a28d0;  1 drivers
+v0x1010a2190_0 .net *"_ivl_6", 0 0, L_0x1010a2940;  1 drivers
+v0x1010a2230_0 .net *"_ivl_8", 0 0, L_0x1010a2a30;  1 drivers
+v0x1010a22d0_0 .net "a", 0 0, v0x1010a2670_0;  1 drivers
+v0x1010a2370_0 .net "b", 0 0, v0x1010a2710_0;  1 drivers
+v0x1010a2410_0 .net "cin", 0 0, v0x73502c000_0;  1 drivers
+v0x1010a24b0_0 .net "cout", 0 0, L_0x1010a2c40;  alias, 1 drivers
+v0x1010a25d0_0 .net "sum", 0 0, L_0x1010a2860;  alias, 1 drivers
+    .scope S_0x10109a9c0;
+T_0 ;
+    %vpi_call 2 11 "$dumpfile", "dump.vcd" {0 0 0};
+    %vpi_call 2 12 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x10109a9c0 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x1010a2670_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x1010a2710_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x73502c000_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x1010a2670_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x1010a2710_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x73502c000_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x1010a2670_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x1010a2710_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x73502c000_0, 0, 1;
+    %delay 10000, 0;
+    %vpi_call 2 18 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "tb/tb.v";
+    "rtl/full_adder.v";
